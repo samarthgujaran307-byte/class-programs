@@ -1,0 +1,37 @@
+#include<stdio.h>
+struct participants
+{
+char name[50];
+int id ;
+float marks;
+};
+void main()
+{
+struct participants p[50];
+int n,i;
+float sum=0,avg;
+printf("enter the number of participents :");
+scanf("%d",&n);
+for(i=0;i<n;i++)
+{
+printf("\n enter the details of participents %d \n",i+1);
+printf("enter name: ");
+scanf("%s",p[i].name);
+printf("enter enrolment ID :");
+scanf("%d",&p[i].id);
+printf("enter the exam score : ");
+scanf("%f",&p[i].marks);
+sum=sum+p[i].marks;
+}
+avg=sum/n;
+printf("\n batch average score= %0.2f\n",avg);
+printf("\n participants eligible for distinction :\n");
+printf("name \t\t enrollment ID\t score\n");
+for (i=0;i<n;i++)
+{
+if(p[i].marks>avg)
+{
+printf("%s\t\t%d\t\t%0.2f\n",p[i].name,p[i].id,p[i].marks);
+}
+}
+}
